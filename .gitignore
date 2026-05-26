@@ -1,0 +1,16 @@
+# 原始 xlsx/ods 含個資（serial / IP / 姓名），絕對不上 git
+etl/source/
+*.xlsx
+*.ods
+*.xls
+
+# Python / system
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+.vscode/
+
+# Local server logs
+*.log

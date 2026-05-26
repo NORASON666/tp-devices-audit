@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺北市學校載具三源稽核</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">📱</span>
+    <h1>臺北市學校載具三源稽核</h1>
+  </div>
+  <div class="meta">
+    <span id="meta-dates"></span>
+    <button id="btn-export" class="btn">⬇ 匯出 CSV</button>
+    <button id="btn-theme" class="btn" title="切換深淺">🌓</button>
+    <button id="btn-about" class="btn">關於</button>
+  </div>
+</header>
+
+<section class="kpi-bar" id="kpi-bar"></section>
+
+<section class="device-bar" id="device-bar"></section>
+
+<section class="filters" id="filters">
+  <input type="search" id="q" placeholder="🔍 搜尋學校名稱或代碼…" autocomplete="off">
+  <div class="filter-group">
+    <span class="label">公私：</span>
+    <button class="chip active" data-filter="category" data-value="">全</button>
+    <button class="chip" data-filter="category" data-value="公立">公立</button>
+    <button class="chip" data-filter="category" data-value="私立">私立</button>
+  </div>
+  <div class="filter-group">
+    <span class="label">學別：</span>
+    <button class="chip active" data-filter="level" data-value="">全</button>
+    <button class="chip" data-filter="level" data-value="國小">國小</button>
+    <button class="chip" data-filter="level" data-value="國中">國中</button>
+    <button class="chip" data-filter="level" data-value="高中">高中</button>
+    <button class="chip" data-filter="level" data-value="高職">高職</button>
+    <button class="chip" data-filter="level" data-value="特殊">特殊</button>
+  </div>
+  <div class="filter-group">
+    <span class="label">一致性：</span>
+    <button class="chip active" data-filter="consistency_light" data-value="">全</button>
+    <button class="chip" data-filter="consistency_light" data-value="G">🟢 良好</button>
+    <button class="chip" data-filter="consistency_light" data-value="Y">🟡 注意</button>
+    <button class="chip" data-filter="consistency_light" data-value="R">🔴 待核</button>
+    <button class="chip" data-filter="consistency_light" data-value="U">⚫ 未填</button>
+  </div>
+  <div class="filter-group">
+    <button class="chip" id="filter-jingjin">★ 只看有精進配發</button>
+    <span class="filter-count" id="filter-count"></span>
+  </div>
+</section>
+
+<main class="table-wrap">
+  <table id="schools-table">
+    <thead>
+      <tr>
+        <th data-sort="sch_id">代碼<span class="arrow"></span></th>
+        <th data-sort="sch_name">學校名稱<span class="arrow"></span></th>
+        <th data-sort="category">類別<span class="arrow"></span></th>
+        <th data-sort="level">學別<span class="arrow"></span></th>
+        <th data-sort="iPad" class="device-col" title="自填 / 上線 / 精進">iPad<span class="arrow"></span></th>
+        <th data-sort="Android" class="device-col">Android<span class="arrow"></span></th>
+        <th data-sort="Chromebook" class="device-col">Chromebook<span class="arrow"></span></th>
+        <th data-sort="Windows" class="device-col">Windows<span class="arrow"></span></th>
+        <th data-sort="Mac" class="device-col">Mac<span class="arrow"></span></th>
+        <th data-sort="fill_date">填報日<span class="arrow"></span></th>
+        <th data-sort="worst_err" class="num">一致性<span class="arrow"></span></th>
+      </tr>
+    </thead>
+    <tbody id="schools-body"></tbody>
+  </table>
+</main>
+
+<dialog id="about-dialog" class="about">
+  <h2>關於本網頁</h2>
+  <p>本頁整合 3 份原始資料、提供「自填數 / 上線數 / 精進配發數」三源比對：</p>
+  <ul id="about-sources"></ul>
+  <h3>燈號定義</h3>
+  <ul>
+    <li>🟢 良好：自填+精進 vs 上線、所有設備類別差距 ≤ 5%</li>
+    <li>🟡 注意：差距 5% ~ 20%</li>
+    <li>🔴 待核：差距 &gt; 20%</li>
+    <li>⚫ 未填：未填報 File 2 教育局調查表</li>
+  </ul>
+  <h3>資料說明</h3>
+  <ul>
+    <li>已去識別化：序號 / IP / 填表者姓名等皆未上載</li>
+    <li>自填數明確排除 111 年精進方案購置設備（依 File 2 表單說明）</li>
+    <li>私立學校：精進配發數會自動加到「自填」基礎上做比對</li>
+    <li>幼兒園、行政單位不在本表內</li>
+  </ul>
+  <h3>資料更新</h3>
+  <p>原始檔放 <code>etl/source/</code>，跑 <code>python etl/build.py</code> 重新產生。</p>
+  <p style="color: var(--c-warn); font-size: 0.9em">⚠️ 本頁僅供內部稽核參考，數據時點與真實同步狀況可能有差。</p>
+  <button onclick="document.getElementById('about-dialog').close()">關閉</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-05-26T03:00:10.721419+00:00",
+  "source_dates": {
+    "計畫載具清單": "2026-05-11",
+    "教育局調查表": "115-05-04",
+    "精進方案私校清冊": "114-07-31"
+  },
+  "totals": {
+    "school_count": 270,
+    "reported": 241,
+    "green": 15,
+    "yellow": 16,
+    "red": 210,
+    "unreported": 29,
+    "private_count": 30,
+    "with_jingjin": 15
+  },
+  "by_device": {
+    "iPad": {
+      "self": 46479,
+      "online": 36786,
+      "jingjin": 1851,
+      "diff": -9693
+    },
+    "Android": {
+      "self": 1459,
+      "online": 99,
+      "jingjin": 226,
+      "diff": -1360
+    },
+    "Chromebook": {
+      "self": 4936,
+      "online": 4390,
+      "jingjin": 338,
+      "diff": -546
+    },
+    "Windows": {
+      "self": 5372,
+      "online": 11740,
+      "jingjin": 0,
+      "diff": 6368
+    },
+    "Mac": {
+      "self": 141,
+      "online": 0,
+      "jingjin": 3,
+      "diff": -141
+    }
+  },
+  "levels": [
+    "其他",
+    "國中",
+    "國小",
+    "特殊",
+    "高中",
+    "高職"
+  ],
+  "districts": [
+    "中山",
+    "中正",
+    "信義",
+    "內湖",
+    "北投",
+    "南港",
+    "士林",
+    "大同",
+    "大安",
+    "文山",
+    "松山",
+    "萬華"
+  ]
+}
